@@ -1,0 +1,46 @@
+{
+  "name": "bb-plugin-context-links",
+  "version": "0.1.0",
+  "description": "See the Slack chats, tickets, pull requests, Notion pages, Figma files and threads behind each bb thread, beside the chat.",
+  "license": "MIT",
+  "repository": {"type": "git", "url": "git+https://github.com/jeremytsngtsng/bb-plugin-context-links.git"},
+  "type": "module",
+  "files": ["app.tsx", "server.ts", "contract.ts", "src", "ui", "assets", "screenshots", "agent-skills", "dist", "PLUGIN_OVERVIEW.md", "THIRD_PARTY_NOTICES.md", "LICENSE", "!dist/*.map"],
+  "keywords": ["bb-plugin", "slack", "linear", "github", "notion", "figma", "links"],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.343"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "bb plugin build"
+  },
+  "bb": {
+    "name": "Context Links",
+    "description": "See the Slack chats, tickets, pull requests, Notion pages, Figma files and threads behind each bb thread, beside the chat.",
+    "branding": {
+      "icon": "./assets/icon.svg"
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx",
+    "skills": [
+      "agent-skills"
+    ]
+  },
+  "bbMarketplace": {
+    "category": "thread-content",
+    "screenshots": ["./screenshots/slack-conversation.png", "./screenshots/github-pull-request.png"]
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.343",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "hono": "^4.11.9",
+    "typescript": "^5.7.0"
+  }
+}
